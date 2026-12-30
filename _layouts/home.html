@@ -23,75 +23,43 @@ layout: default
 <main id="main" class="lt-main">
 
 {% if lt_is_home %}
-<section aria-labelledby="hero-title">
-  <div class="lt-wrap lt-hero">
-    <div class="lt-hero__text">
-      {%- capture lt_kicker_str -%}{% for sec in lt_sections %}{% unless sec == lt_notes_cat %}{% include section-title.html key=sec %}|||{% endunless %}{% endfor %}{%- endcapture %}
-      {%- assign lt_kicker_default = lt_kicker_str | split: "|||" | join: " · " %}
-      {%- assign lt_kicker = lt_hero.kicker | default: "开发笔记 · 阅读 · 随笔" | strip %}
-      {%- if lt_kicker != "" %}
-      <div class="lt-label lt-kicker"><span class="lt-sq"></span><span>{{ lt_kicker }}</span></div>
-      {%- endif %}
-      <h1 id="hero-title" class="lt-hero__title">{{ lt_hero.title | default: site.tagline | default: site.title }}</h1>
-      {%- assign lt_hero_text = lt_hero.text | default: site.description %}
-      {%- if lt_hero.lead or lt_hero_text %}
-      <p class="lt-hero__lead">{% if lt_hero.lead %}<em>{{ lt_hero.lead }}</em> {% endif %}{{ lt_hero_text }}</p>
-      {%- endif %}
-      <div class="lt-actions lt-hero__actions">
-        {%- assign lt_latest = lt_first | default: site.posts.first %}
-        {%- if lt_latest %}
-        <a class="lt-btn lt-btn-primary" href="{{ lt_latest.url | relative_url }}">{{ lt_hero.cta | default: "阅读最新文章" }}{% include icon.html name="arrow-right" class="go" %}</a>
-        {%- endif %}
-        <a class="lt-btn lt-btn-secondary" href="{{ lt_feed | relative_url }}">{% include icon.html name="rss" class="lt-hide-s" %}<span><span class="lt-hide-s">订阅 </span>RSS</span></a>
-      </div>
-    </div>
-    {% include fractal-space.html label=lt_hero.plate_label caption=lt_hero.plate_caption %}
-  </div>
-
-  {%- comment -%} Topics: front matter or config, else the most-used tags. {%- endcomment -%}
-  {%- assign lt_topics = page.topics | default: lt.topics -%}
-  {%- unless lt_topics -%}
-    {%- capture lt_tag_str -%}{%- for t in site.tags -%}{{ 99999 | minus: t[1].size }}@@{{ t[0] }}{%- unless forloop.last -%}|||{%- endunless -%}{%- endfor -%}{%- endcapture -%}
-    {%- assign lt_tag_sorted = lt_tag_str | split: "|||" | sort -%}
-    {%- capture lt_topic_str -%}{%- for t in lt_tag_sorted limit: 7 -%}{{ t | split: "@@" | last }}{%- unless forloop.last -%}|||{%- endunless -%}{%- endfor -%}{%- endcapture -%}
-    {%- assign lt_topics = lt_topic_str | split: "|||" -%}
-  {%- endunless -%}
-  {%- if lt_topics.size > 0 %}
-  <div class="lt-topics">
-    <div class="lt-wrap">
-      <span class="lt-label">主题</span>
-      <div class="lt-chips">
-        {%- for topic in lt_topics %}
-        {%- assign lt_topic_key = topic | url_encode %}
-        <a class="lt-chip" href="{{ lt_archive | append: '?tag=' | append: lt_topic_key | relative_url }}">{{ topic }}</a>
-        {%- endfor %}
-      </div>
-      <a class="lt-more lt-hide-s" href="{{ lt_archive | relative_url }}#tags"><span>全部标签</span>{% include icon.html name="arrow-right" %}</a>
+<section class="lt-wrap orbit-hero" aria-labelledby="hero-title">
+  <div>
+    <div class="orbit-label">{{ lt_hero.kicker | default: "开发笔记　/　阅读　/　随笔" }}</div>
+    <h1 id="hero-title">{{ lt_hero.title | default: site.title }}<span>.</span></h1>
+    <p>{{ lt_hero.text | default: site.description }}</p>
+    <div class="orbit-actions">
+      {% if lt_first %}<a class="orbit-primary" href="{{ lt_first.url | relative_url }}">阅读最新文章　↗</a>{% endif %}
+      <a href="{{ lt_archive | relative_url }}">全部文章　→</a>
     </div>
   </div>
-  {%- endif %}
+  <div class="orbit-art">
+    <canvas aria-hidden="true"></canvas>
+    <button type="button" hidden>暂停</button>
+  </div>
+  <script defer src="{{ '/assets/js/orbit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </section>
-
 {% endif %}
 {%- comment -%} Every page renders its complete paginator slice as uniform cards. {%- endcomment -%}
 {%- assign lt_shown = 0 -%}
-{%- assign lt_cover_offset = lt_page_number | minus: 1 | times: site.paginate -%}
 {%- capture lt_cards -%}
 {%- for post in lt_listing -%}
   {%- if post.categories contains lt_notes_cat -%}{%- continue -%}{%- endif -%}
   {%- assign lt_shown = lt_shown | plus: 1 -%}
-  {%- comment -%} Count from the oldest post so publishing newer posts keeps existing motifs stable. {%- endcomment -%}
-  {%- assign lt_cover_ordinal = site.posts.size | minus: lt_cover_offset | minus: forloop.index -%}
-  {% include post-card.html post=post cover_ordinal=lt_cover_ordinal %}
+  <a class="orbit-row" href="{{ post.url | relative_url }}">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    <strong>{{ post.title | escape }}</strong>
+    <span>{{ post.categories.first | escape }}　↗</span>
+  </a>
 {%- endfor -%}
 {%- endcapture -%}
 {%- if lt_shown > 0 %}
 <section id="articles" aria-labelledby="latest-title" class="lt-wrap lt-latest">
   <div class="lt-heading-row">
     {% if lt_is_home %}<h2 id="latest-title" class="lt-h2-sm">{{ lt.latest_title | default: "最近文章" }}</h2>{% else %}<h1 id="latest-title" class="lt-h2-sm">文章列表 · 第 {{ lt_page_number }} 页</h1>{% endif %}
-    <a class="lt-more" href="{{ lt_archive | relative_url }}"><span>查看全部文章</span>{% include icon.html name="arrow-right" %}</a>
+    <a class="lt-more" href="{{ lt_feed | relative_url }}"><span>订阅 RSS</span>{% include icon.html name="arrow-right" %}</a>
   </div>
-  <div class="lt-grid">
+  <div class="orbit-list">
     {{ lt_cards }}
   </div>
 

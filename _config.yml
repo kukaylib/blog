@@ -114,7 +114,7 @@ defaults:
 
 latent:
   logo: /assets/images/favicon.svg
-  color_scheme: system
+  color_scheme: dark
   search: true
   toc: true
   sidenotes: true
