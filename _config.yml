@@ -5,8 +5,8 @@ locale: zh-CN
 title: KukayLib
 name: KukayLib
 description: 记录我写过的代码、读过的书，以及一路上想明白的小事。
-url: https://kukaylib.github.io
-baseurl: /blog
+url: "https://kukaylib.pages.dev"
+baseurl: ""
 repository: kukaylib/blog
 author:
   name: KukayLib
