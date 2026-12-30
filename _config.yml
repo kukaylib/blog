@@ -1,0 +1,130 @@
+# Latent is bundled locally.
+theme: null
+lang: zh-CN
+locale: zh-CN
+title: KukayLib
+name: KukayLib
+description: 记录我写过的代码、读过的书，以及一路上想明白的小事。
+url: https://kukaylib.github.io
+baseurl: /blog
+repository: kukaylib/blog
+author:
+  name: KukayLib
+  url: /about/
+  avatar: /assets/images/favicon.svg
+  bio: 写代码，也写笔记。
+  links:
+    - label: GitHub
+      url: https://github.com/kukaylib
+social:
+  links:
+    - https://github.com/kukaylib
+comments:
+  provider: false
+search: true
+include: [_pages]
+exclude: [vendor, Gemfile, Gemfile.lock, README.md, test, LICENSE-latent.txt, node_modules, tmp]
+# Conversion
+markdown: kramdown
+highlighter: rouge
+lsi: false
+excerpt_separator: "\n\n"
+incremental: false
+
+# Markdown Processing
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..6
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  enable_coderay: false
+
+# Sass/SCSS
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# Outputting
+permalink: /:categories/:title/
+paginate: 12 # 首页和分页统一显示 12 篇文章卡片
+paginate_path: /page:num/
+timezone: Asia/Shanghai
+
+# Plugins (previously gems:)
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-gist
+  - jekyll-feed
+  - jekyll-include-cache
+  - jekyll-remote-theme
+
+whitelist:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-gist
+  - jekyll-feed
+  - jekyll-include-cache
+
+
+# Keep the existing hand-curated taxonomy indexes. The former Pages build did
+# not load jekyll-archives; enabling it would add hundreds of new URLs.
+
+# Archives
+category_archive:
+  type: liquid
+  path: /categories/
+tag_archive:
+  type: liquid
+  path: /tags/
+
+# HTML Compression
+compress_html:
+  clippings: all
+  ignore:
+    envs: development
+
+# Defaults
+defaults:
+  # _posts
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      comments: false
+      share: true
+      related: true
+      toc: true
+      toc_sticky: true
+  # _pages
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+
+
+latent:
+  logo: /assets/images/favicon.svg
+  color_scheme: system
+  search: true
+  toc: true
+  sidenotes: true
+  citations: false
+  newsletter: false
+  home_notes: false
+  subscribe_button: false
+  wordmark: false
+  google_fonts: false
+  archive_url: /archive/
+  date_format: "%Y-%m-%d"
+  related_title: "继续阅读"
+  footer_writing_label: "文章分类"
